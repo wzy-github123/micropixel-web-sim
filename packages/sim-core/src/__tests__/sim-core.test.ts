@@ -32,10 +32,10 @@ describe("@micropixel/sim-core unit tests", () => {
     expect(fnv1a32("food.normal")).toBe(877131314);
   });
 
-  it("loads 12 board profiles with reterminal-d1001 as default", () => {
+  it("loads 13 board profiles with reterminal-d1001 as default", () => {
     expect(DEFAULT_BOARD_ID).toBe("reterminal-d1001");
     const boards = listBoardProfiles();
-    expect(boards.length).toBe(12);
+    expect(boards.length).toBe(13);
     const d1001 = getBoardProfile("reterminal-d1001");
     expect(d1001.display?.width).toBe(800);
     expect(d1001.display?.height).toBe(1280);
@@ -43,6 +43,15 @@ describe("@micropixel/sim-core unit tests", () => {
     const watcher = getBoardProfile("sensecap-watcher");
     expect(watcher.display?.shape).toBe("circle");
     expect(watcher.display?.safeInset.top).toBe(60);
+    const wio = getBoardProfile("wio-tracker-l2");
+    expect(wio.mcu).toBe("esp32s3");
+    expect(wio.layoutProfile).toBe("landscape_320");
+    expect(wio.display?.width).toBe(320);
+    expect(wio.display?.height).toBe(240);
+    expect(wio.input?.keys).toEqual(["CONFIRM"]);
+    expect(wio.input?.maxTouchPoints).toBe(5);
+    expect(wio.peripherals.imu).toBe(false);
+    expect(wio.storage?.appStoreBytes).toBe(8_388_608);
   });
 
   it("freezes AppClock accurately during Suspend/Resume", () => {
