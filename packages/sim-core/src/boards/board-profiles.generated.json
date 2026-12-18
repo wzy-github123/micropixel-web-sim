@@ -656,6 +656,61 @@
       "skin": null
     },
     {
+      "id": "wio-tracker-l2",
+      "mcu": "esp32s3",
+      "description": "Seeed Studio Wio Tracker L2 (DVT) Host",
+      "name": "Seeed Studio Wio Tracker L2",
+      "layoutProfile": "landscape_320",
+      "fontProfile": "compact",
+      "display": {
+        "width": 320,
+        "height": 240,
+        "pixelFormat": "RGB565",
+        "byteSwapped": true,
+        "directScanout": true,
+        "refreshHz": 60,
+        "shape": "rect",
+        "cornerRadiusPx": 6,
+        "safeInset": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "input": {
+        "maxTouchPoints": 5,
+        "hasPressure": false,
+        "keys": [
+          "CONFIRM"
+        ],
+        "hasAxisEvents": true,
+        "knob": null,
+        "powerKey": null
+      },
+      "audio": {
+        "supported": true,
+        "sampleRateHz": 16000,
+        "codec": "ES8311"
+      },
+      "storage": {
+        "appStoreBytes": 8388608,
+        "removableSd": false
+      },
+      "peripherals": {
+        "imu": false,
+        "magnetometer": false,
+        "haptics": false,
+        "power": false,
+        "battery": true,
+        "batteryFuelGauge": "ADS1115",
+        "gpioPins": [],
+        "wifi": true,
+        "cellular": false
+      },
+      "skin": null
+    },
+    {
       "id": "null",
       "mcu": "esp32p4",
       "description": "Hardware-independent headless compile & conformance gate",

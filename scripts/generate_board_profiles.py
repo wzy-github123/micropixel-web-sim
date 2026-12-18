@@ -397,6 +397,50 @@ BOARD_SPECS: dict[str, dict[str, Any]] = {
         },
         "skin": None,
     },
+    # Wio Tracker L2 (Seeed Studio, DVT): ESP32-S3R8, NV3031B 240x320 portrait
+    # panel MADCTL-rotated to 320x240 landscape, GT911 touch (5 points, polled),
+    # BOOT key as CONFIRM, optional ES8311 16 kHz mono audio, optional ADS1115
+    # battery via 1:2 divider, native Wi-Fi. No IMU and no guest-visible GPIO;
+    # GNSS/LoRa sit behind the PCA9535 expander and are not guest-accessible.
+    # 16 MiB flash with the standard S3 tail 8 MiB BundleFS app_store.
+    "wio-tracker-l2": {
+        "name": "Seeed Studio Wio Tracker L2",
+        "layoutProfile": "landscape_320",
+        "fontProfile": "compact",
+        "display": {
+            "width": 320,
+            "height": 240,
+            "pixelFormat": "RGB565",
+            "byteSwapped": True,
+            "directScanout": True,
+            "refreshHz": 60,
+            "shape": "rect",
+            "cornerRadiusPx": 6,
+            "safeInset": {"top": 0, "right": 0, "bottom": 0, "left": 0},
+        },
+        "input": {
+            "maxTouchPoints": 5,
+            "hasPressure": False,
+            "keys": ["CONFIRM"],
+            "hasAxisEvents": True,
+            "knob": None,
+            "powerKey": None,
+        },
+        "audio": {"supported": True, "sampleRateHz": 16000, "codec": "ES8311"},
+        "storage": {"appStoreBytes": 8388608, "removableSd": False},
+        "peripherals": {
+            "imu": False,
+            "magnetometer": False,
+            "haptics": False,
+            "power": False,
+            "battery": True,
+            "batteryFuelGauge": "ADS1115",
+            "gpioPins": [],
+            "wifi": True,
+            "cellular": False,
+        },
+        "skin": None,
+    },
     "null": {
         "name": "Null Headless Gate",
         "layoutProfile": "none",
