@@ -658,8 +658,8 @@
     {
       "id": "wio-tracker-l2",
       "mcu": "esp32s3",
-      "description": "Seeed Studio Wio Tracker L2 (DVT) Host",
-      "name": "Seeed Studio Wio Tracker L2",
+      "description": "Seeed Wio Tracker L2 (DVT) Host",
+      "name": "Seeed Wio Tracker L2",
       "layoutProfile": "landscape_320",
       "fontProfile": "compact",
       "display": {

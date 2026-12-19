@@ -404,7 +404,7 @@ BOARD_SPECS: dict[str, dict[str, Any]] = {
     # GNSS/LoRa sit behind the PCA9535 expander and are not guest-accessible.
     # 16 MiB flash with the standard S3 tail 8 MiB BundleFS app_store.
     "wio-tracker-l2": {
-        "name": "Seeed Studio Wio Tracker L2",
+        "name": "Seeed Wio Tracker L2",
         "layoutProfile": "landscape_320",
         "fontProfile": "compact",
         "display": {
